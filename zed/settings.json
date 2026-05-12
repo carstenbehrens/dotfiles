@@ -1,0 +1,83 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "diff_view_style": "split",
+  "zoomed_padding": false,
+  "terminal": {
+    "button": false,
+    "shell": {
+      "program": "zsh"
+    },
+    "toolbar": {
+      "breadcrumbs": false
+    }
+  },
+  "show_wrap_guides": true,
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "button": false,
+    "dock": "left"
+  },
+  "chat_panel": {
+    "button": "never"
+  },
+  "title_bar": {
+    "show_branch_name": false,
+    "show_user_picture": false,
+    "show_sign_in": false
+  },
+  "tab_bar": {
+    "show_nav_history_buttons": false,
+    "show_tab_bar_buttons": true
+  },
+  "agent": {
+    "limit_content_width": false,
+    "default_height": 0.0,
+    "default_width": 0.0,
+    "flexible": false,
+    "button": false,
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "format_on_save": "off",
+  "project_panel": {
+    "dock": "left",
+    "indent_guides": {
+      "show": "never"
+    },
+    "default_width": 230.0
+  },
+  "ui_font_weight": 400.0,
+  "buffer_font_weight": 400.0,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "vim_mode": true,
+  "base_keymap": "VSCode",
+  "ui_font_size": 15.0,
+  "buffer_font_size": 13.0,
+  "theme": {
+    "mode": "dark",
+    "light": "New Darcula Darker",
+    "dark": "Dracula",
+  },
+  "buffer_font_features": {
+    "calt": false
+  }
+}
