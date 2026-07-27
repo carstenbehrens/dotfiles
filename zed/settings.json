@@ -7,6 +7,7 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "tab_size": 2,
   "diff_view_style": "split",
   "zoomed_padding": false,
   "terminal": {
@@ -69,12 +70,17 @@
     "trust_all_worktrees": true
   },
   "vim_mode": true,
+  // Popup shows while a key sequence is pending, and stays until it resolves.
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 200
+  },
   "base_keymap": "VSCode",
   "ui_font_size": 15.0,
   "buffer_font_size": 13.0,
   "theme": {
     "mode": "dark",
-    "light": "New Darcula Darker",
+    "light": "Ayu Light",
     "dark": "Dracula",
   },
   "buffer_font_features": {
