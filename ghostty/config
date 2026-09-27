@@ -4,8 +4,7 @@
 # Reload in-app with Cmd+Shift+, — list all options with `ghostty +show-config --default --docs`
 
 # ── Appearance ────────────────────────────────────────────────────────────────
-theme = Dracula
-background = #1a1b26
+theme = light:Atom One Light,dark:Atom One Dark
 font-family = JetBrains Mono
 font-size = 14
 font-feature = -calt,-liga,-dlig

@@ -133,7 +133,7 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 vim.pack.add({
-    "https://github.com/Mofiqul/dracula.nvim",
+    "https://github.com/olimorris/onedarkpro.nvim",
     "https://github.com/nvim-lua/plenary.nvim",           -- dependency of telescope
     "https://github.com/nvim-telescope/telescope.nvim",
     "https://github.com/nvim-tree/nvim-tree.lua",
@@ -151,24 +151,26 @@ vim.pack.add({
 -- COLORSCHEME
 -- ========================================================================== --
 
-local dracula = require("dracula")
-dracula.setup({
-	overrides = function(colors)
-		return {
-			Normal = { bg = "none" },
-			NormalNC = { bg = "none" },
-			NormalFloat = { bg = "none" },
-			-- Semantic token highlighting for better TypeScript syntax
-			["@lsp.type.keyword"] = { fg = colors.pink },
-			["@lsp.type.class"] = { fg = colors.cyan },
-			["@lsp.type.interface"] = { fg = colors.cyan },
-			["@lsp.type.struct"] = { fg = colors.cyan },
-			["@lsp.mod.declaration"] = { fg = colors.pink, bold = true },
-		}
-	end,
+require("onedarkpro").setup({
+	options = {
+		transparency = true, -- let Ghostty's translucent background show through
+	},
 })
 
-vim.cmd.colorscheme("dracula")
+-- Follow the terminal: Neovim updates 'background' when Ghostty switches
+-- between light and dark (DEC mode 2031), so pick the matching variant.
+local function apply_colorscheme()
+	vim.cmd.colorscheme(vim.o.background == "light" and "onelight" or "onedark")
+end
+
+apply_colorscheme()
+vim.api.nvim_create_autocmd("OptionSet", {
+	pattern = "background",
+	callback = apply_colorscheme,
+})
+-- OptionSet doesn't fire during startup, so catch a background detected
+-- before VimEnter too.
+vim.api.nvim_create_autocmd("VimEnter", { callback = apply_colorscheme })
 
 -- ========================================================================== --
 -- COMPLETION (blink.cmp)
